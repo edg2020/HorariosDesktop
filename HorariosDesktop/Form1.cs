@@ -31,7 +31,6 @@ namespace HorariosDesktop
             formulario.FormBorderStyle = FormBorderStyle.None;
             formulario.Dock = DockStyle.Fill;
 
-            // Añadirlo al panel
             panelContenido.Controls.Add(formulario);
             formulario.Show();
         }
