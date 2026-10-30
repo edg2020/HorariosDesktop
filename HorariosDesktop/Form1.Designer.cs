@@ -29,71 +29,38 @@
         private void InitializeComponent()
         {
             this.navbar = new System.Windows.Forms.Panel();
-            this.button1 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
-            this.button5 = new System.Windows.Forms.Button();
+            this.calendarioBtn = new System.Windows.Forms.Button();
+            this.registroProfesBtn = new System.Windows.Forms.Button();
             this.navbar.SuspendLayout();
             this.SuspendLayout();
             // 
             // navbar
             // 
-            this.navbar.Controls.Add(this.button5);
-            this.navbar.Controls.Add(this.button4);
-            this.navbar.Controls.Add(this.button3);
-            this.navbar.Controls.Add(this.button2);
-            this.navbar.Controls.Add(this.button1);
+            this.navbar.Controls.Add(this.registroProfesBtn);
+            this.navbar.Controls.Add(this.calendarioBtn);
             this.navbar.Dock = System.Windows.Forms.DockStyle.Left;
             this.navbar.Location = new System.Drawing.Point(0, 0);
             this.navbar.Name = "navbar";
             this.navbar.Size = new System.Drawing.Size(159, 450);
             this.navbar.TabIndex = 0;
             // 
-            // button1
+            // calendarioBtn
             // 
-            this.button1.Location = new System.Drawing.Point(3, 37);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(153, 32);
-            this.button1.TabIndex = 0;
-            this.button1.Text = "button1";
-            this.button1.UseVisualStyleBackColor = true;
+            this.calendarioBtn.Location = new System.Drawing.Point(3, 37);
+            this.calendarioBtn.Name = "calendarioBtn";
+            this.calendarioBtn.Size = new System.Drawing.Size(153, 32);
+            this.calendarioBtn.TabIndex = 0;
+            this.calendarioBtn.Text = "Calendario";
+            this.calendarioBtn.UseVisualStyleBackColor = true;
             // 
-            // button2
+            // registroProfesBtn
             // 
-            this.button2.Location = new System.Drawing.Point(3, 75);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(153, 32);
-            this.button2.TabIndex = 1;
-            this.button2.Text = "button2";
-            this.button2.UseVisualStyleBackColor = true;
-            // 
-            // button3
-            // 
-            this.button3.Location = new System.Drawing.Point(3, 113);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(153, 32);
-            this.button3.TabIndex = 1;
-            this.button3.Text = "button3";
-            this.button3.UseVisualStyleBackColor = true;
-            // 
-            // button4
-            // 
-            this.button4.Location = new System.Drawing.Point(3, 151);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(153, 32);
-            this.button4.TabIndex = 1;
-            this.button4.Text = "button4";
-            this.button4.UseVisualStyleBackColor = true;
-            // 
-            // button5
-            // 
-            this.button5.Location = new System.Drawing.Point(3, 189);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(153, 32);
-            this.button5.TabIndex = 1;
-            this.button5.Text = "button5";
-            this.button5.UseVisualStyleBackColor = true;
+            this.registroProfesBtn.Location = new System.Drawing.Point(3, 75);
+            this.registroProfesBtn.Name = "registroProfesBtn";
+            this.registroProfesBtn.Size = new System.Drawing.Size(153, 32);
+            this.registroProfesBtn.TabIndex = 1;
+            this.registroProfesBtn.Text = "Registro Profesores";
+            this.registroProfesBtn.UseVisualStyleBackColor = true;
             // 
             // Form1
             // 
@@ -112,11 +79,8 @@
         #endregion
 
         private System.Windows.Forms.Panel navbar;
-        private System.Windows.Forms.Button button5;
-        private System.Windows.Forms.Button button4;
-        private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button registroProfesBtn;
+        private System.Windows.Forms.Button calendarioBtn;
     }
 }
 
