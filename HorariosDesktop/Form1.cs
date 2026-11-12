@@ -42,7 +42,7 @@ namespace HorariosDesktop
 
         private void registroProfesBtn_Click(object sender, EventArgs e)
         {
-            abrirFormulario(new RegistroProfesores());
+            abrirFormulario(new RegistroUsuarios());
         }
     }
 }

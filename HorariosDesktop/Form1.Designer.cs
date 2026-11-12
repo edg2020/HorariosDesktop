@@ -29,9 +29,9 @@
         private void InitializeComponent()
         {
             this.navbar = new System.Windows.Forms.Panel();
+            this.panel1 = new System.Windows.Forms.Panel();
             this.registroProfesBtn = new System.Windows.Forms.Button();
             this.calendarioBtn = new System.Windows.Forms.Button();
-            this.panel1 = new System.Windows.Forms.Panel();
             this.panelContenido = new System.Windows.Forms.Panel();
             this.navbar.SuspendLayout();
             this.SuspendLayout();
@@ -48,13 +48,20 @@
             this.navbar.Size = new System.Drawing.Size(159, 450);
             this.navbar.TabIndex = 0;
             // 
+            // panel1
+            // 
+            this.panel1.Location = new System.Drawing.Point(174, 12);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(614, 426);
+            this.panel1.TabIndex = 1;
+            // 
             // registroProfesBtn
             // 
             this.registroProfesBtn.Location = new System.Drawing.Point(3, 75);
             this.registroProfesBtn.Name = "registroProfesBtn";
             this.registroProfesBtn.Size = new System.Drawing.Size(153, 32);
             this.registroProfesBtn.TabIndex = 1;
-            this.registroProfesBtn.Text = "Registro Profesores";
+            this.registroProfesBtn.Text = "Usuarios";
             this.registroProfesBtn.UseVisualStyleBackColor = true;
             this.registroProfesBtn.Click += new System.EventHandler(this.registroProfesBtn_Click);
             // 
@@ -67,13 +74,6 @@
             this.calendarioBtn.Text = "Calendario";
             this.calendarioBtn.UseVisualStyleBackColor = true;
             this.calendarioBtn.Click += new System.EventHandler(this.calendarioBtn_Click);
-            // 
-            // panel1
-            // 
-            this.panel1.Location = new System.Drawing.Point(174, 12);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(614, 426);
-            this.panel1.TabIndex = 1;
             // 
             // panelContenido
             // 
