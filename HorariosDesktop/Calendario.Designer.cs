@@ -1,31 +1,22 @@
-﻿namespace HorariosDesktop
+﻿
+namespace HorariosDesktop
 {
     partial class Calendario
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
             base.Dispose(disposing);
         }
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             this.label1 = new System.Windows.Forms.Label();
@@ -37,52 +28,50 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(382, 190);
+            this.label1.Location = new System.Drawing.Point(12, 12);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(0, 13);
+            this.label1.Size = new System.Drawing.Size(100, 23);
             this.label1.TabIndex = 0;
             // 
             // diaCalendario
             // 
-            this.diaCalendario.Location = new System.Drawing.Point(9, 9);
+            this.diaCalendario.CalendarDimensions = new System.Drawing.Size(5, 3);
+            this.diaCalendario.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.diaCalendario.Location = new System.Drawing.Point(0, 0);
             this.diaCalendario.Name = "diaCalendario";
-            this.diaCalendario.TabIndex = 1;
+            this.diaCalendario.TabIndex = 0;
             // 
             // bloquearBtn
             // 
-            this.bloquearBtn.Location = new System.Drawing.Point(89, 283);
+            this.bloquearBtn.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.bloquearBtn.Location = new System.Drawing.Point(0, 550);
             this.bloquearBtn.Name = "bloquearBtn";
-            this.bloquearBtn.Size = new System.Drawing.Size(192, 42);
+            this.bloquearBtn.Size = new System.Drawing.Size(1000, 50);
             this.bloquearBtn.TabIndex = 2;
             this.bloquearBtn.Text = "Bloquear";
-            this.bloquearBtn.UseVisualStyleBackColor = true;
             this.bloquearBtn.Click += new System.EventHandler(this.bloquearBtn_Click);
             // 
             // desbloquearBtn
             // 
-            this.desbloquearBtn.Location = new System.Drawing.Point(496, 283);
+            this.desbloquearBtn.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.desbloquearBtn.Location = new System.Drawing.Point(0, 500);
             this.desbloquearBtn.Name = "desbloquearBtn";
-            this.desbloquearBtn.Size = new System.Drawing.Size(192, 42);
-            this.desbloquearBtn.TabIndex = 3;
+            this.desbloquearBtn.Size = new System.Drawing.Size(1000, 50);
+            this.desbloquearBtn.TabIndex = 1;
             this.desbloquearBtn.Text = "Desbloquear";
-            this.desbloquearBtn.TextImageRelation = System.Windows.Forms.TextImageRelation.TextAboveImage;
-            this.desbloquearBtn.UseVisualStyleBackColor = true;
             this.desbloquearBtn.Click += new System.EventHandler(this.desbloquearBtn_Click);
             // 
             // Calendario
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(1000, 600);
+            this.Controls.Add(this.diaCalendario);
             this.Controls.Add(this.desbloquearBtn);
             this.Controls.Add(this.bloquearBtn);
-            this.Controls.Add(this.diaCalendario);
-            this.Controls.Add(this.label1);
             this.Name = "Calendario";
-            this.Text = "Form3";
+            this.Text = "Calendario";
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.Calendario_Load);
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 

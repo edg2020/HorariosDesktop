@@ -31,9 +31,12 @@ namespace HorariosDesktop
         {
             try
             {
-                string url = "http://localhost:8080/api/usuarios";
+                string urlAdminUsuarios = "http://localhost:8080/api/admin/usuarios";
+                var url = new Uri(urlAdminUsuarios);
 
-                string json = await client.GetStringAsync(url);
+                var response = await ApiClient.Client.GetAsync(url);
+
+                string json = await response.Content.ReadAsStringAsync();
 
                 var datos = JsonSerializer.Deserialize<List<Usuario>>(
                     json,
@@ -44,7 +47,6 @@ namespace HorariosDesktop
                 );
 
                 dataGridView1.DataSource = datos;
-
             }
             catch (Exception ex)
             {

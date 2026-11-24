@@ -44,5 +44,20 @@ namespace HorariosDesktop
         {
             abrirFormulario(new RegistroUsuarios());
         }
+
+        private void registroProfesBtn_Click_1(object sender, EventArgs e)
+        {
+            abrirFormulario(new RegistroProfes());
+        }
+
+        private void registroSolicitudesBtn_Click(object sender, EventArgs e)
+        {
+            abrirFormulario(new RegistroSolicitudes());
+        }
+
+        private void registroCursosBtn_Click(object sender, EventArgs e)
+        {
+            abrirFormulario(new RegistroCursos());
+        }
     }
 }
