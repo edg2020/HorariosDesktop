@@ -10,5 +10,6 @@ namespace HorariosDesktop
     {
         public string mensaje { get; set; }
         public bool status { get; set; }
+        public string token { get; set; }
     }
 }

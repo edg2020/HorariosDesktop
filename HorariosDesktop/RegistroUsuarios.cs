@@ -36,7 +36,14 @@ namespace HorariosDesktop
 
                 var response = await ApiClient.Client.GetAsync(url);
 
+                if (response.StatusCode != System.Net.HttpStatusCode.OK)
+                {
+                    MessageBox.Show($"Error al cargar los usuarios, status {response.StatusCode}");
+                    return;
+                }
+
                 string json = await response.Content.ReadAsStringAsync();
+
 
                 var datos = JsonSerializer.Deserialize<List<Usuario>>(
                     json,
@@ -45,7 +52,7 @@ namespace HorariosDesktop
                         PropertyNameCaseInsensitive = true
                     }
                 );
-
+                 
                 dataGridView1.DataSource = datos;
             }
             catch (Exception ex)

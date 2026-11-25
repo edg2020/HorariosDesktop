@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
@@ -11,20 +12,22 @@ namespace HorariosDesktop
 {
     internal class ApiClient
     {
-        public static CookieContainer Cookies { get; } = new CookieContainer();
+        public static HttpClient Client { get; } = new HttpClient();
 
-        private static readonly HttpClientHandler handler = new HttpClientHandler
+        public static void SetToken(string token)
         {
-            CookieContainer = Cookies,
-            UseCookies = true
-        };
+            Client.DefaultRequestHeaders.Authorization =
+                new AuthenticationHeaderValue("Bearer", token);
+        }
 
-        public static HttpClient Client { get; } = new HttpClient(handler);
-
-        public static void SetToken(string token, Uri url)
+        public static void RemoveToken()
         {
-            var cookie = new Cookie("token", token, "/");
-            Cookies.Add(url, cookie);
+            Client.DefaultRequestHeaders.Authorization = null;
+        }
+
+        public static string GetToken()
+        {
+            return Client.DefaultRequestHeaders.Authorization?.Parameter;
         }
     }
 }

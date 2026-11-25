@@ -89,17 +89,7 @@ namespace HorariosDesktop
 
                     if (loginResponse.status)
                     {
-                        Cookie[] cookies = response.Headers.GetValues("Set-Cookie")
-                            .Select(cookie => new Cookie(cookie.Split('=')[0], cookie.Split('=')[1].Split(';')[0]))
-                            .ToArray();
-
-                        string token = cookies.FirstOrDefault(c => c.Name == "token")?.Value;
-                        
-                        if (token != null)
-                        {
-                            ApiClient.SetToken(token, url);
-                        }
-
+                        ApiClient.SetToken(loginResponse.token);
                         this.DialogResult = DialogResult.OK;
                     }
                     else
