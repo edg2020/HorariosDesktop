@@ -3,9 +3,9 @@ using System.Windows.Forms;
 
 namespace HorariosDesktop
 {
-    public partial class Form1 : Form
+    public partial class Principal : Form
     {
-        public Form1()
+        public Principal()
         {
             InitializeComponent();
         }
@@ -58,6 +58,11 @@ namespace HorariosDesktop
         private void registroCursosBtn_Click(object sender, EventArgs e)
         {
             abrirFormulario(new RegistroCursos());
+        }
+
+        private void panelContenido_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }
