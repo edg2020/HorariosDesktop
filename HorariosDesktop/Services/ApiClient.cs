@@ -1,18 +1,19 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
-using System.Security.Policy;
-using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace HorariosDesktop
 {
     internal class ApiClient
     {
-        public static HttpClient Client { get; } = new HttpClient();
+        private static readonly string BaseUrl = "http://localhost:8080";
+
+        public static HttpClient Client { get; } = new HttpClient()
+        {
+            BaseAddress = new Uri(BaseUrl)
+        };
 
         public static void SetToken(string token)
         {
@@ -28,6 +29,14 @@ namespace HorariosDesktop
         public static string GetToken()
         {
             return Client.DefaultRequestHeaders.Authorization?.Parameter;
+        }
+
+        public static async Task<string> Get(string endpoint)
+        {
+            var response = await Client.GetAsync(endpoint);
+            response.EnsureSuccessStatusCode();
+
+            return await response.Content.ReadAsStringAsync();
         }
     }
 }

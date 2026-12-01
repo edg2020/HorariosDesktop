@@ -11,32 +11,25 @@ using System.Windows.Forms;
 
 namespace HorariosDesktop
 {
-    public partial class RegistroCursos : Form
+    public partial class RegistroSolicitudes : Form
     {
-        public RegistroCursos()
+        public RegistroSolicitudes()
         {
             InitializeComponent();
-            CargarCursos();
+            CargarSolicitudes();
         }
 
-        private async void CargarCursos()
+        private async void CargarSolicitudes()
         {
             try {
-                string urlAdminCursos = "http://localhost:8080/api/admin/cursos";
-                var url = new Uri(urlAdminCursos);
-
-                var response = await ApiClient.Client.GetAsync(url);
-
-                string json = await response.Content.ReadAsStringAsync();
-
-                var datos = JsonSerializer.Deserialize<List<Curso>>(
-                    json,
+                var res = await ApiClient.Get("/api/admin/solicitudes");
+                var datos = JsonSerializer.Deserialize<List<Solicitud>>(
+                    res,
                     new JsonSerializerOptions
                     {
                         PropertyNameCaseInsensitive = true
                     }
                 );
-
                 dataGridView1.DataSource = datos;
             } catch (Exception ex) {
                 MessageBox.Show($"Error al cargar las solicitues: {ex.Message}");
