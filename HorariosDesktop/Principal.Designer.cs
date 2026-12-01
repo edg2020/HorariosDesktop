@@ -44,6 +44,7 @@ namespace HorariosDesktop
             this.registroUsuariosBtn = new System.Windows.Forms.Button();
             this.calendarioBtn = new System.Windows.Forms.Button();
             this.panelContenido = new System.Windows.Forms.Panel();
+            this.logoutBtn = new System.Windows.Forms.Button();
             this.navbar.SuspendLayout();
             this.SuspendLayout();
             //
@@ -60,6 +61,7 @@ namespace HorariosDesktop
             this.navbar.Controls.Add(this.panel1);
             this.navbar.Controls.Add(this.registroUsuariosBtn);
             this.navbar.Controls.Add(this.calendarioBtn);
+            this.navbar.Controls.Add(this.logoutBtn);
             this.navbar.Dock = System.Windows.Forms.DockStyle.Left;
             this.navbar.Location = new System.Drawing.Point(0, 0);
             this.navbar.Name = "navbar";
@@ -244,7 +246,28 @@ namespace HorariosDesktop
             this.navbar.ResumeLayout(false);
             this.navbar.PerformLayout();
             this.ResumeLayout(false);
-
+            //
+            // logoutBtn (cerrar sesión)
+            //
+            this.logoutBtn.BackColor = System.Drawing.Color.FromArgb(24, 24, 27);
+            this.logoutBtn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.logoutBtn.FlatAppearance.BorderSize = 0;
+            this.logoutBtn.FlatAppearance.MouseDownBackColor =
+                System.Drawing.Color.FromArgb(9, 9, 11);
+            this.logoutBtn.FlatAppearance.MouseOverBackColor =
+                System.Drawing.Color.FromArgb(39, 39, 42);
+            this.logoutBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.logoutBtn.Font = new System.Drawing.Font(
+                "Segoe UI Semibold", 9.5F);
+            this.logoutBtn.ForeColor = System.Drawing.Color.White;
+            this.logoutBtn.Location = new System.Drawing.Point(12, 590);
+            this.logoutBtn.Name = "logoutBtn";
+            this.logoutBtn.Size = new System.Drawing.Size(196, 42);
+            this.logoutBtn.TabIndex = 5;
+            this.logoutBtn.Text = "   ↪   Cerrar sesión";
+            this.logoutBtn.UseVisualStyleBackColor = false;
+            this.logoutBtn.Click += new System.EventHandler(this.logoutBtn_Click);
+            this.logoutBtn.Paint += new System.Windows.Forms.PaintEventHandler(this.Logout_Pintar);
         }
 
         #endregion
@@ -340,6 +363,34 @@ namespace HorariosDesktop
             b.Invalidate();
         }
 
+        private void Logout_Pintar(object sender, PaintEventArgs e)
+        {
+            var btn = (Button)sender;
+            var g = e.Graphics;
+
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.Clear(btn.BackColor);
+
+            var r = new Rectangle(0, 0, btn.Width - 1, btn.Height - 1);
+
+            using (var path = RectRedondeado(r, 7))
+            using (var brush = new SolidBrush(btn.BackColor))
+            {
+                g.FillPath(brush, path);
+            }
+
+            TextRenderer.DrawText(
+                g,
+                btn.Text,
+                btn.Font,
+                r,
+                Color.White,
+                TextFormatFlags.HorizontalCenter |
+                TextFormatFlags.VerticalCenter |
+                TextFormatFlags.NoPadding
+            );
+        }
+
         private System.Windows.Forms.Panel navbar;
         private System.Windows.Forms.Label badge;
         private System.Windows.Forms.Label brandLabel;
@@ -352,5 +403,6 @@ namespace HorariosDesktop
         private System.Windows.Forms.Button registroCursosBtn;
         private System.Windows.Forms.Button registroSolicitudesBtn;
         private System.Windows.Forms.Button registroProfesBtn;
+        private System.Windows.Forms.Button logoutBtn;
     }
 }

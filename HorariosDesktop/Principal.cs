@@ -64,5 +64,26 @@ namespace HorariosDesktop
         {
 
         }
+
+        private void logoutBtn_Click(object sender, EventArgs e)
+        {
+            DialogResult resultado = MessageBox.Show(
+                "¿Estás seguro de que deseas cerrar sesión?",
+                "Cerrar sesión",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (resultado == DialogResult.Yes)
+            {
+                this.Hide();
+
+                // Sustituye Login por el nombre de tu formulario de inicio de sesión.
+                Login login = new Login();
+                login.Show();
+
+                this.Close();
+            }
+        }
     }
 }

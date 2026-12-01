@@ -127,6 +127,7 @@
     </Compile>
     <Compile Include="Model\Solicitud.cs" />
     <Compile Include="Model\Usuario.cs" />
+    <Compile Include="Services\AuthClient.cs" />
     <EmbeddedResource Include="Calendario.resx">
       <DependentUpon>Calendario.cs</DependentUpon>
     </EmbeddedResource>

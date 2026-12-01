@@ -1,4 +1,5 @@
-﻿using System;
+﻿using HorariosDesktop.Services;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -24,7 +25,7 @@ namespace HorariosDesktop
             password.UseSystemPasswordChar = true;
         }
 
-        private static readonly HttpClient client = new HttpClient();
+        private static AuthClient authclient = new AuthClient();
 
         private void CentrarPanel()
         {
@@ -50,57 +51,19 @@ namespace HorariosDesktop
 
             try
             {
-                string loginUrl = "http://localhost:8080/api/auth/login";
-                var url = new Uri(loginUrl);
-
-                var handler = new HttpClientHandler
+                var res = await AuthClient.Login(username, password);
+                if (res.status)
                 {
-                    CookieContainer = new CookieContainer(),
-                    UseCookies = true
-                };
-
-                using (var client = new HttpClient(handler))
+                    ApiClient.SetToken(res.token);
+                    this.DialogResult = DialogResult.OK;
+                } else
                 {
-                    var data = new
-                    {
-                        username = username,
-                        password = password
-                    };
-
-                    string json = JsonSerializer.Serialize(data);
-
-                    var content = new StringContent(
-                        json,
-                        Encoding.UTF8,
-                        "application/json"
+                    MessageBox.Show(
+                        res.mensaje,
+                        "Error de inicio de sesión",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error
                     );
-
-                    var response = await ApiClient.Client.PostAsync(url, content);
-
-                    string result = await response.Content.ReadAsStringAsync();
-
-                    LoginResponse loginResponse = JsonSerializer.Deserialize<LoginResponse>(
-                        result,
-                        new JsonSerializerOptions
-                        {
-                            PropertyNameCaseInsensitive = true
-                        }
-                    );
-
-                    if (loginResponse.status)
-                    {
-                        ApiClient.SetToken(loginResponse.token);
-                        this.DialogResult = DialogResult.OK;
-                    }
-                    else
-                    {
-                        MessageBox.Show(
-                            loginResponse.mensaje,
-                            "Error de inicio de sesión",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Error
-                        );
-                    }
                 }
             }
             catch (Exception ex)
