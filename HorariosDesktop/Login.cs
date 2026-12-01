@@ -113,5 +113,10 @@ namespace HorariosDesktop
                  );
             }
         }
+
+        private void Login_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
