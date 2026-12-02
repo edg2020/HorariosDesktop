@@ -1,4 +1,6 @@
-﻿using System.Drawing;
+﻿
+using System;
+using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
@@ -6,344 +8,312 @@ namespace HorariosDesktop
 {
     partial class Principal
     {
-        /// <summary>
-        /// Variable del diseñador necesaria.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Limpiar los recursos que se estén usando.
-        /// </summary>
-        /// <param name="disposing">true si los recursos administrados se deben desechar; false en caso contrario.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
+            if (disposing && components != null)
                 components.Dispose();
-            }
+
             base.Dispose(disposing);
         }
 
-        #region Código generado por el Diseñador de Windows Forms
+        private Panel navbar;
+        private Label badge;
+        private Label brandLabel;
+        private Label brandSubLabel;
+        private Label menuLabel;
 
-        /// <summary>
-        /// Método necesario para admitir el Diseñador. No se puede modificar
-        /// el contenido de este método con el editor de código.
-        /// </summary>
-        private void InitializeComponent()
-        {
-            this.navbar = new System.Windows.Forms.Panel();
-            this.badge = new System.Windows.Forms.Label();
-            this.brandLabel = new System.Windows.Forms.Label();
-            this.brandSubLabel = new System.Windows.Forms.Label();
-            this.menuLabel = new System.Windows.Forms.Label();
-            this.registroCursosBtn = new System.Windows.Forms.Button();
-            this.registroSolicitudesBtn = new System.Windows.Forms.Button();
-            this.registroProfesBtn = new System.Windows.Forms.Button();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.registroUsuariosBtn = new System.Windows.Forms.Button();
-            this.calendarioBtn = new System.Windows.Forms.Button();
-            this.panelContenido = new System.Windows.Forms.Panel();
-            this.logoutBtn = new System.Windows.Forms.Button();
-            this.navbar.SuspendLayout();
-            this.SuspendLayout();
-            //
-            // navbar (barra lateral: fondo blanco, borde derecho y separador en PintarNavbar)
-            //
-            this.navbar.BackColor = System.Drawing.Color.White;
-            this.navbar.Controls.Add(this.badge);
-            this.navbar.Controls.Add(this.brandLabel);
-            this.navbar.Controls.Add(this.brandSubLabel);
-            this.navbar.Controls.Add(this.menuLabel);
-            this.navbar.Controls.Add(this.registroCursosBtn);
-            this.navbar.Controls.Add(this.registroSolicitudesBtn);
-            this.navbar.Controls.Add(this.registroProfesBtn);
-            this.navbar.Controls.Add(this.panel1);
-            this.navbar.Controls.Add(this.registroUsuariosBtn);
-            this.navbar.Controls.Add(this.calendarioBtn);
-            this.navbar.Controls.Add(this.logoutBtn);
-            this.navbar.Dock = System.Windows.Forms.DockStyle.Left;
-            this.navbar.Location = new System.Drawing.Point(0, 0);
-            this.navbar.Name = "navbar";
-            this.navbar.Size = new System.Drawing.Size(220, 650);
-            this.navbar.TabIndex = 0;
-            this.navbar.Paint += new System.Windows.Forms.PaintEventHandler(this.PintarNavbar);
-            //
-            // badge (logo MZ)
-            //
-            this.badge.BackColor = System.Drawing.Color.White;
-            this.badge.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.badge.ForeColor = System.Drawing.Color.FromArgb(24, 24, 27);
-            this.badge.Location = new System.Drawing.Point(16, 14);
-            this.badge.Name = "badge";
-            this.badge.Size = new System.Drawing.Size(36, 36);
-            this.badge.TabIndex = 9;
-            this.badge.Text = "MZ";
-            this.badge.Paint += new System.Windows.Forms.PaintEventHandler(this.PintarBadge);
-            //
-            // brandLabel
-            //
-            this.brandLabel.AutoSize = true;
-            this.brandLabel.BackColor = System.Drawing.Color.Transparent;
-            this.brandLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 10.5F);
-            this.brandLabel.ForeColor = System.Drawing.Color.FromArgb(9, 9, 11);
-            this.brandLabel.Location = new System.Drawing.Point(58, 14);
-            this.brandLabel.Name = "brandLabel";
-            this.brandLabel.Size = new System.Drawing.Size(65, 19);
-            this.brandLabel.TabIndex = 10;
-            this.brandLabel.Text = "Horarios";
-            //
-            // brandSubLabel
-            //
-            this.brandSubLabel.AutoSize = true;
-            this.brandSubLabel.BackColor = System.Drawing.Color.Transparent;
-            this.brandSubLabel.Font = new System.Drawing.Font("Segoe UI", 8F);
-            this.brandSubLabel.ForeColor = System.Drawing.Color.FromArgb(113, 113, 122);
-            this.brandSubLabel.Location = new System.Drawing.Point(59, 34);
-            this.brandSubLabel.Name = "brandSubLabel";
-            this.brandSubLabel.Size = new System.Drawing.Size(60, 13);
-            this.brandSubLabel.TabIndex = 11;
-            this.brandSubLabel.Text = "Administración";
-            //
-            // menuLabel (título de sección)
-            //
-            this.menuLabel.AutoSize = true;
-            this.menuLabel.BackColor = System.Drawing.Color.Transparent;
-            this.menuLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 7.5F);
-            this.menuLabel.ForeColor = System.Drawing.Color.FromArgb(113, 113, 122);
-            this.menuLabel.Location = new System.Drawing.Point(20, 82);
-            this.menuLabel.Name = "menuLabel";
-            this.menuLabel.Size = new System.Drawing.Size(35, 13);
-            this.menuLabel.TabIndex = 12;
-            this.menuLabel.Text = "MENÚ";
-            //
-            // registroCursosBtn
-            //
-            this.registroCursosBtn.BackColor = System.Drawing.Color.White;
-            this.registroCursosBtn.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.registroCursosBtn.FlatAppearance.BorderSize = 0;
-            this.registroCursosBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.registroCursosBtn.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.registroCursosBtn.Location = new System.Drawing.Point(12, 260);
-            this.registroCursosBtn.Name = "registroCursosBtn";
-            this.registroCursosBtn.Size = new System.Drawing.Size(196, 36);
-            this.registroCursosBtn.TabIndex = 4;
-            this.registroCursosBtn.Text = "Cursos";
-            this.registroCursosBtn.UseVisualStyleBackColor = false;
-            this.registroCursosBtn.Click += new System.EventHandler(this.registroCursosBtn_Click);
-            this.registroCursosBtn.Click += new System.EventHandler(this.Nav_Click);
-            this.registroCursosBtn.MouseEnter += new System.EventHandler(this.Nav_Enter);
-            this.registroCursosBtn.MouseLeave += new System.EventHandler(this.Nav_Leave);
-            this.registroCursosBtn.Paint += new System.Windows.Forms.PaintEventHandler(this.Nav_Pintar);
-            //
-            // registroSolicitudesBtn
-            //
-            this.registroSolicitudesBtn.BackColor = System.Drawing.Color.White;
-            this.registroSolicitudesBtn.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.registroSolicitudesBtn.FlatAppearance.BorderSize = 0;
-            this.registroSolicitudesBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.registroSolicitudesBtn.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.registroSolicitudesBtn.Location = new System.Drawing.Point(12, 220);
-            this.registroSolicitudesBtn.Name = "registroSolicitudesBtn";
-            this.registroSolicitudesBtn.Size = new System.Drawing.Size(196, 36);
-            this.registroSolicitudesBtn.TabIndex = 3;
-            this.registroSolicitudesBtn.Text = "Solicitudes";
-            this.registroSolicitudesBtn.UseVisualStyleBackColor = false;
-            this.registroSolicitudesBtn.Click += new System.EventHandler(this.registroSolicitudesBtn_Click);
-            this.registroSolicitudesBtn.Click += new System.EventHandler(this.Nav_Click);
-            this.registroSolicitudesBtn.MouseEnter += new System.EventHandler(this.Nav_Enter);
-            this.registroSolicitudesBtn.MouseLeave += new System.EventHandler(this.Nav_Leave);
-            this.registroSolicitudesBtn.Paint += new System.Windows.Forms.PaintEventHandler(this.Nav_Pintar);
-            //
-            // registroProfesBtn
-            //
-            this.registroProfesBtn.BackColor = System.Drawing.Color.White;
-            this.registroProfesBtn.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.registroProfesBtn.FlatAppearance.BorderSize = 0;
-            this.registroProfesBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.registroProfesBtn.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.registroProfesBtn.Location = new System.Drawing.Point(12, 180);
-            this.registroProfesBtn.Name = "registroProfesBtn";
-            this.registroProfesBtn.Size = new System.Drawing.Size(196, 36);
-            this.registroProfesBtn.TabIndex = 2;
-            this.registroProfesBtn.Text = "Profesores";
-            this.registroProfesBtn.UseVisualStyleBackColor = false;
-            this.registroProfesBtn.Click += new System.EventHandler(this.registroProfesBtn_Click_1);
-            this.registroProfesBtn.Click += new System.EventHandler(this.Nav_Click);
-            this.registroProfesBtn.MouseEnter += new System.EventHandler(this.Nav_Enter);
-            this.registroProfesBtn.MouseLeave += new System.EventHandler(this.Nav_Leave);
-            this.registroProfesBtn.Paint += new System.Windows.Forms.PaintEventHandler(this.Nav_Pintar);
-            //
-            // panel1 (sin uso visual; se mantiene por compatibilidad con Form1.cs)
-            //
-            this.panel1.Location = new System.Drawing.Point(174, 12);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(614, 426);
-            this.panel1.TabIndex = 1;
-            this.panel1.Visible = false;
-            //
-            // calendarioBtn
-            //
-            this.calendarioBtn.BackColor = System.Drawing.Color.White;
-            this.calendarioBtn.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.calendarioBtn.FlatAppearance.BorderSize = 0;
-            this.calendarioBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.calendarioBtn.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.calendarioBtn.Location = new System.Drawing.Point(12, 100);
-            this.calendarioBtn.Name = "calendarioBtn";
-            this.calendarioBtn.Size = new System.Drawing.Size(196, 36);
-            this.calendarioBtn.TabIndex = 0;
-            this.calendarioBtn.Text = "Calendario";
-            this.calendarioBtn.UseVisualStyleBackColor = false;
-            this.calendarioBtn.Click += new System.EventHandler(this.calendarioBtn_Click);
-            this.calendarioBtn.Click += new System.EventHandler(this.Nav_Click);
-            this.calendarioBtn.MouseEnter += new System.EventHandler(this.Nav_Enter);
-            this.calendarioBtn.MouseLeave += new System.EventHandler(this.Nav_Leave);
-            this.calendarioBtn.Paint += new System.Windows.Forms.PaintEventHandler(this.Nav_Pintar);
-            //
-            // panelContenido (zona de contenido: ocupa todo el espacio restante)
-            //
-            this.panelContenido.BackColor = System.Drawing.Color.FromArgb(250, 250, 250);
-            this.panelContenido.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelContenido.Location = new System.Drawing.Point(220, 0);
-            this.panelContenido.Name = "panelContenido";
-            this.panelContenido.Size = new System.Drawing.Size(880, 650);
-            this.panelContenido.TabIndex = 1;
-            this.panelContenido.Paint += new System.Windows.Forms.PaintEventHandler(this.panelContenido_Paint);
-            //
-            // Principal
-            //
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(250, 250, 250);
-            this.ClientSize = new System.Drawing.Size(1100, 650);
-            this.Controls.Add(this.panelContenido);
-            this.Controls.Add(this.navbar);
-            this.DoubleBuffered = true;
-            this.MinimumSize = new System.Drawing.Size(900, 560);
-            this.Name = "Principal";
-            this.Text = "Admin Horarios";
-            this.Load += new System.EventHandler(this.Form1_Load);
-            this.navbar.ResumeLayout(false);
-            this.navbar.PerformLayout();
-            this.ResumeLayout(false);
-            //
-            // logoutBtn (cerrar sesión)
-            //
-            this.logoutBtn.BackColor = System.Drawing.Color.FromArgb(24, 24, 27);
-            this.logoutBtn.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.logoutBtn.FlatAppearance.BorderSize = 0;
-            this.logoutBtn.FlatAppearance.MouseDownBackColor =
-                System.Drawing.Color.FromArgb(9, 9, 11);
-            this.logoutBtn.FlatAppearance.MouseOverBackColor =
-                System.Drawing.Color.FromArgb(39, 39, 42);
-            this.logoutBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.logoutBtn.Font = new System.Drawing.Font(
-                "Segoe UI Semibold", 9.5F);
-            this.logoutBtn.ForeColor = System.Drawing.Color.White;
-            this.logoutBtn.Location = new System.Drawing.Point(12, 590);
-            this.logoutBtn.Name = "logoutBtn";
-            this.logoutBtn.Size = new System.Drawing.Size(196, 42);
-            this.logoutBtn.TabIndex = 5;
-            this.logoutBtn.Text = "   ↪   Cerrar sesión";
-            this.logoutBtn.UseVisualStyleBackColor = false;
-            this.logoutBtn.Click += new System.EventHandler(this.logoutBtn_Click);
-            this.logoutBtn.Paint += new System.Windows.Forms.PaintEventHandler(this.Logout_Pintar);
-        }
+        private Button inicioBtn;
+        private Button calendarioBtn;
+        private Button registroProfesBtn;
+        private Button registroSolicitudesBtn;
+        private Button registroCursosBtn;
+        private Button logoutBtn;
 
-        #endregion
-
-        // ------------------------------------------------------------------
-        // Estilo shadcn: barra lateral con dibujo suavizado (sin clases nuevas)
-        // ------------------------------------------------------------------
+        private Panel panel1;
+        private Panel panelContenido;
 
         private Button _navActivo;
         private Button _navHover;
 
+        private void InitializeComponent()
+        {
+            this.navbar = new Panel();
+            this.badge = new Label();
+            this.brandLabel = new Label();
+            this.brandSubLabel = new Label();
+            this.menuLabel = new Label();
+
+            this.inicioBtn = new Button();
+            this.calendarioBtn = new Button();
+            this.registroProfesBtn = new Button();
+            this.registroSolicitudesBtn = new Button();
+            this.registroCursosBtn = new Button();
+            this.logoutBtn = new Button();
+
+            this.panel1 = new Panel();
+            this.panelContenido = new Panel();
+
+            this.navbar.SuspendLayout();
+            this.SuspendLayout();
+
+            // NAVBAR
+            this.navbar.BackColor = Color.White;
+            this.navbar.Dock = DockStyle.Left;
+            this.navbar.Name = "navbar";
+            this.navbar.Size = new Size(220, 650);
+            this.navbar.Paint += PintarNavbar;
+
+            // BADGE
+            this.badge.BackColor = Color.White;
+            this.badge.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            this.badge.ForeColor = Color.FromArgb(24, 24, 27);
+            this.badge.Location = new Point(16, 14);
+            this.badge.Size = new Size(36, 36);
+            this.badge.Text = "MZ";
+            this.badge.Paint += PintarBadge;
+
+            // BRAND
+            this.brandLabel.AutoSize = true;
+            this.brandLabel.Font = new Font("Segoe UI Semibold", 10.5F);
+            this.brandLabel.ForeColor = Color.FromArgb(9, 9, 11);
+            this.brandLabel.Location = new Point(58, 14);
+            this.brandLabel.Text = "Horarios";
+
+            // SUBTITLE
+            this.brandSubLabel.AutoSize = true;
+            this.brandSubLabel.Font = new Font("Segoe UI", 8F);
+            this.brandSubLabel.ForeColor = Color.FromArgb(113, 113, 122);
+            this.brandSubLabel.Location = new Point(59, 34);
+            this.brandSubLabel.Text = "Administración";
+
+            // MENU
+            this.menuLabel.AutoSize = true;
+            this.menuLabel.Font = new Font("Segoe UI Semibold", 7.5F);
+            this.menuLabel.ForeColor = Color.FromArgb(113, 113, 122);
+            this.menuLabel.Location = new Point(20, 82);
+            this.menuLabel.Text = "MENÚ";
+
+            // BUTTONS
+            ConfigureNavButton(inicioBtn, "inicioBtn", "Inicio", 100, 0);
+            ConfigureNavButton(calendarioBtn, "calendarioBtn", "Calendario", 140, 1);
+            ConfigureNavButton(registroProfesBtn, "registroProfesBtn", "Profesores", 180, 2);
+            ConfigureNavButton(registroSolicitudesBtn, "registroSolicitudesBtn", "Solicitudes", 220, 3);
+            ConfigureNavButton(registroCursosBtn, "registroCursosBtn", "Cursos", 260, 4);
+
+            inicioBtn.Click += inicioBtn_Click;
+            calendarioBtn.Click += calendarioBtn_Click;
+            registroProfesBtn.Click += registroProfesBtn_Click_1;
+            registroSolicitudesBtn.Click += registroSolicitudesBtn_Click;
+            registroCursosBtn.Click += registroCursosBtn_Click;
+
+            // PANEL1
+            this.panel1.Name = "panel1";
+            this.panel1.Visible = false;
+
+            // LOGOUT
+            this.logoutBtn.BackColor = Color.FromArgb(24, 24, 27);
+            this.logoutBtn.Cursor = Cursors.Hand;
+            this.logoutBtn.FlatStyle = FlatStyle.Flat;
+            this.logoutBtn.FlatAppearance.BorderSize = 0;
+            this.logoutBtn.FlatAppearance.MouseOverBackColor = Color.FromArgb(39, 39, 42);
+            this.logoutBtn.Font = new Font("Segoe UI Semibold", 9.5F);
+            this.logoutBtn.ForeColor = Color.White;
+            this.logoutBtn.Location = new Point(12, 590);
+            this.logoutBtn.Size = new Size(196, 42);
+            this.logoutBtn.Name = "logoutBtn";
+            this.logoutBtn.Text = "↪   Cerrar sesión";
+            this.logoutBtn.UseVisualStyleBackColor = false;
+            this.logoutBtn.Click += logoutBtn_Click;
+            this.logoutBtn.Paint += Logout_Pintar;
+
+            // ADD CONTROLS TO NAVBAR
+            this.navbar.Controls.Add(this.badge);
+            this.navbar.Controls.Add(this.brandLabel);
+            this.navbar.Controls.Add(this.brandSubLabel);
+            this.navbar.Controls.Add(this.menuLabel);
+
+            this.navbar.Controls.Add(this.inicioBtn);
+            this.navbar.Controls.Add(this.calendarioBtn);
+            this.navbar.Controls.Add(this.registroProfesBtn);
+            this.navbar.Controls.Add(this.registroSolicitudesBtn);
+            this.navbar.Controls.Add(this.registroCursosBtn);
+
+            this.navbar.Controls.Add(this.panel1);
+            this.navbar.Controls.Add(this.logoutBtn);
+
+            // CONTENT PANEL
+            this.panelContenido.BackColor = Color.FromArgb(250, 250, 250);
+            this.panelContenido.Dock = DockStyle.Fill;
+            this.panelContenido.Name = "panelContenido";
+            this.panelContenido.Paint += panelContenido_Paint;
+
+            // FORM
+            this.AutoScaleDimensions = new SizeF(6F, 13F);
+            this.AutoScaleMode = AutoScaleMode.Font;
+            this.BackColor = Color.FromArgb(250, 250, 250);
+            this.ClientSize = new Size(1100, 650);
+            this.MinimumSize = new Size(900, 560);
+            this.DoubleBuffered = true;
+            this.Name = "Principal";
+            this.Text = "Admin Horarios";
+
+            this.Controls.Add(this.panelContenido);
+            this.Controls.Add(this.navbar);
+
+            this.Load += Form1_Load;
+
+            this.navbar.ResumeLayout(false);
+            this.navbar.PerformLayout();
+            this.ResumeLayout(false);
+        }
+
+        // CONFIGURE BUTTONS
+        private void ConfigureNavButton(
+            Button btn,
+            string name,
+            string text,
+            int y,
+            int tabIndex)
+        {
+            btn.BackColor = Color.White;
+            btn.Cursor = Cursors.Hand;
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 0;
+            btn.Font = new Font("Segoe UI", 9.5F);
+            btn.Location = new Point(12, y);
+            btn.Name = name;
+            btn.Size = new Size(196, 36);
+            btn.TabIndex = tabIndex;
+            btn.Text = text;
+            btn.UseVisualStyleBackColor = false;
+
+            btn.Click += Nav_Click;
+            btn.MouseEnter += Nav_Enter;
+            btn.MouseLeave += Nav_Leave;
+            btn.Paint += Nav_Pintar;
+        }
+
+        // ROUNDED RECTANGLE
         private static GraphicsPath RectRedondeado(Rectangle r, int radio)
         {
             int d = radio * 2;
             var path = new GraphicsPath();
+
             path.AddArc(r.X, r.Y, d, d, 180, 90);
             path.AddArc(r.Right - d, r.Y, d, d, 270, 90);
             path.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90);
             path.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
             path.CloseFigure();
+
             return path;
         }
 
-        // Borde derecho de la barra y línea separadora bajo la cabecera
+        // NAVBAR PAINT
         private void PintarNavbar(object sender, PaintEventArgs e)
         {
             using (var pen = new Pen(Color.FromArgb(228, 228, 231), 1f))
             {
-                e.Graphics.DrawLine(pen, navbar.Width - 1, 0, navbar.Width - 1, navbar.Height);
+                e.Graphics.DrawLine(pen, navbar.Width - 1, 0,
+                    navbar.Width - 1, navbar.Height);
+
                 e.Graphics.DrawLine(pen, 0, 64, navbar.Width, 64);
             }
         }
 
-        // Logo MZ redondeado
+        // BADGE PAINT
         private void PintarBadge(object sender, PaintEventArgs e)
         {
             var g = e.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.Clear(Color.White);
+
             var r = new Rectangle(0, 0, badge.Width - 1, badge.Height - 1);
+
             using (var path = RectRedondeado(r, 8))
-            using (var b = new SolidBrush(Color.FromArgb(255, 205, 0)))
-                g.FillPath(b, path);
-            TextRenderer.DrawText(g, badge.Text, badge.Font, r, badge.ForeColor,
-                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+            using (var brush = new SolidBrush(Color.FromArgb(255, 205, 0)))
+            {
+                g.FillPath(brush, path);
+            }
+
+            TextRenderer.DrawText(g, badge.Text, badge.Font, r,
+                badge.ForeColor,
+                TextFormatFlags.HorizontalCenter |
+                TextFormatFlags.VerticalCenter |
+                TextFormatFlags.NoPadding);
         }
 
-        // Botón de navegación: fondo zinc-100 si está activo o en hover
+        // NAV BUTTON PAINT
         private void Nav_Pintar(object sender, PaintEventArgs e)
         {
             var btn = (Button)sender;
             var g = e.Graphics;
+
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.Clear(Color.White);
 
             bool activo = btn == _navActivo;
             bool hover = btn == _navHover;
+
             var r = new Rectangle(0, 0, btn.Width - 1, btn.Height - 1);
 
             if (activo || hover)
             {
                 using (var path = RectRedondeado(r, 6))
-                using (var b = new SolidBrush(activo ? Color.FromArgb(244, 244, 245) : Color.FromArgb(250, 250, 250)))
-                    g.FillPath(b, path);
+                using (var brush = new SolidBrush(
+                    activo ? Color.FromArgb(244, 244, 245)
+                           : Color.FromArgb(250, 250, 250)))
+                {
+                    g.FillPath(brush, path);
+                }
             }
 
-            var fuente = activo ? new Font("Segoe UI Semibold", 9.5F) : btn.Font;
-            var color = activo ? Color.FromArgb(9, 9, 11) : Color.FromArgb(82, 82, 91);
-            var texto = new Rectangle(14, 0, btn.Width - 14, btn.Height);
-            TextRenderer.DrawText(g, btn.Text, fuente, texto, color,
-                TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
-            if (activo) fuente.Dispose();
+            using (var fuente = new Font(
+                activo ? "Segoe UI Semibold" : "Segoe UI", 9.5F))
+            {
+                Color color = activo
+                    ? Color.FromArgb(9, 9, 11)
+                    : Color.FromArgb(82, 82, 91);
+
+                var texto = new Rectangle(14, 0, btn.Width - 14, btn.Height);
+
+                TextRenderer.DrawText(g, btn.Text, fuente, texto, color,
+                    TextFormatFlags.Left |
+                    TextFormatFlags.VerticalCenter |
+                    TextFormatFlags.NoPadding);
+            }
         }
 
-        private void Nav_Click(object sender, System.EventArgs e)
+        // NAV EVENTS
+        private void Nav_Click(object sender, EventArgs e)
         {
             var anterior = _navActivo;
             _navActivo = (Button)sender;
-            if (anterior != null) anterior.Invalidate();
+
+            if (anterior != null)
+                anterior.Invalidate();
+
             _navActivo.Invalidate();
         }
 
-        private void Nav_Enter(object sender, System.EventArgs e)
+        private void Nav_Enter(object sender, EventArgs e)
         {
             _navHover = (Button)sender;
             _navHover.Invalidate();
         }
 
-        private void Nav_Leave(object sender, System.EventArgs e)
+        private void Nav_Leave(object sender, EventArgs e)
         {
-            var b = (Button)sender;
-            if (_navHover == b) _navHover = null;
-            b.Invalidate();
+            var btn = (Button)sender;
+
+            if (_navHover == btn)
+                _navHover = null;
+
+            btn.Invalidate();
         }
 
+        // LOGOUT PAINT
         private void Logout_Pintar(object sender, PaintEventArgs e)
         {
             var btn = (Button)sender;
@@ -360,30 +330,11 @@ namespace HorariosDesktop
                 g.FillPath(brush, path);
             }
 
-            TextRenderer.DrawText(
-                g,
-                btn.Text,
-                btn.Font,
-                r,
+            TextRenderer.DrawText(g, btn.Text, btn.Font, r,
                 Color.White,
                 TextFormatFlags.HorizontalCenter |
                 TextFormatFlags.VerticalCenter |
-                TextFormatFlags.NoPadding
-            );
+                TextFormatFlags.NoPadding);
         }
-
-        private System.Windows.Forms.Panel navbar;
-        private System.Windows.Forms.Label badge;
-        private System.Windows.Forms.Label brandLabel;
-        private System.Windows.Forms.Label brandSubLabel;
-        private System.Windows.Forms.Label menuLabel;
-        private System.Windows.Forms.Button registroUsuariosBtn;
-        private System.Windows.Forms.Button calendarioBtn;
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Panel panelContenido;
-        private System.Windows.Forms.Button registroCursosBtn;
-        private System.Windows.Forms.Button registroSolicitudesBtn;
-        private System.Windows.Forms.Button registroProfesBtn;
-        private System.Windows.Forms.Button logoutBtn;
     }
 }

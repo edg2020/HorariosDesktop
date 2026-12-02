@@ -42,7 +42,6 @@ namespace HorariosDesktop
         public static async Task<string> Post(string endpoint, HttpContent content)
         {
             var response = await Client.PostAsync(endpoint, content);
-            response.EnsureSuccessStatusCode();
             return await response.Content.ReadAsStringAsync();
         }
     }

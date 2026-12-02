@@ -32,7 +32,6 @@ namespace HorariosDesktop
             panelLogin.Left = (this.ClientSize.Width - panelLogin.Width) / 2;
             panelLogin.Top = (this.ClientSize.Height - panelLogin.Height) / 2;
         }
-
         private void panelLogin_Paint(object sender, PaintEventArgs e)
         {
 

@@ -45,7 +45,10 @@ namespace HorariosDesktop
         private void btnNuevoCurso_Click(object sender, EventArgs e)
         {
             FormCrearCurso form = new FormCrearCurso();
-            form.ShowDialog();
+            if (form.ShowDialog(this) == DialogResult.OK)
+            {
+                CargarCursos();
+            }
         }
     }
 }

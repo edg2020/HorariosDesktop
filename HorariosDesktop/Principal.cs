@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace HorariosDesktop
@@ -12,16 +13,19 @@ namespace HorariosDesktop
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            // Open Inicio and mark the correct button as active
+            abrirFormulario(new Inicio(), inicioBtn);
         }
 
-        private void abrirFormulario(Form formulario)
+        private void abrirFormulario(Form formulario, Button boton)
         {
+            // Close previous form
             foreach (Control control in panelContenido.Controls)
             {
-                if (control is Form formularioAnterior)
+                if (control is Form formAnterior)
                 {
-                    formularioAnterior.Close();
-                    formularioAnterior.Dispose();
+                    formAnterior.Close();
+                    formAnterior.Dispose();
                 }
             }
 
@@ -33,52 +37,57 @@ namespace HorariosDesktop
 
             panelContenido.Controls.Add(formulario);
             formulario.Show();
+
+            // Activate the corresponding nav button (handled by Nav_Click + painting)
+            if (boton != null)
+            {
+                Nav_Click(boton, EventArgs.Empty);
+            }
+        }
+
+        // ---------- Navigation clicks ----------
+
+        private void inicioBtn_Click(object sender, EventArgs e)
+        {
+            abrirFormulario(new Inicio(), inicioBtn);
         }
 
         private void calendarioBtn_Click(object sender, EventArgs e)
         {
-            abrirFormulario(new Calendario());
+            abrirFormulario(new Calendario(), calendarioBtn);
         }
 
         private void registroProfesBtn_Click_1(object sender, EventArgs e)
         {
-            abrirFormulario(new RegistroProfes());
+            abrirFormulario(new RegistroProfes(), registroProfesBtn);
         }
 
         private void registroSolicitudesBtn_Click(object sender, EventArgs e)
         {
-            abrirFormulario(new RegistroSolicitudes());
+            abrirFormulario(new RegistroSolicitudes(), registroSolicitudesBtn);
         }
 
         private void registroCursosBtn_Click(object sender, EventArgs e)
         {
-            abrirFormulario(new RegistroCursos());
-        }
-
-        private void panelContenido_Paint(object sender, PaintEventArgs e)
-        {
-
+            abrirFormulario(new RegistroCursos(), registroCursosBtn);
         }
 
         private void logoutBtn_Click(object sender, EventArgs e)
         {
-            DialogResult resultado = MessageBox.Show(
+            var resultado = MessageBox.Show(
                 "¿Estás seguro de que deseas cerrar sesión?",
                 "Cerrar sesión",
                 MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question
-            );
+                MessageBoxIcon.Question);
 
             if (resultado == DialogResult.Yes)
             {
                 this.Hide();
-
-                // Sustituye Login por el nombre de tu formulario de inicio de sesión.
-                Login login = new Login();
-                login.Show();
-
+                new Login().Show();
                 this.Close();
             }
         }
+
+        private void panelContenido_Paint(object sender, PaintEventArgs e) { }
     }
 }
