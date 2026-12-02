@@ -1,4 +1,5 @@
-﻿using System;
+﻿using HorariosDesktop.Componentes;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -32,8 +33,19 @@ namespace HorariosDesktop
                 );
                 dataGridView1.DataSource = datos;
             } catch (Exception ex) {
-                MessageBox.Show($"Error al cargar las solicitues: {ex.Message}");
+                MessageBox.Show(
+                    ex.Message,
+                    "Ha ocurrido un error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                 );
             }
+        }
+
+        private void btnNuevoCurso_Click(object sender, EventArgs e)
+        {
+            FormCrearCurso form = new FormCrearCurso();
+            form.ShowDialog();
         }
     }
 }

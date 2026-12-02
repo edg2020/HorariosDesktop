@@ -1,4 +1,5 @@
-﻿using System;
+﻿using HorariosDesktop.Componentes;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -32,8 +33,18 @@ namespace HorariosDesktop
                 );
                 dataGridView1.DataSource = datos;
             } catch (Exception ex) {
-                MessageBox.Show($"Error al cargar los profesores: {ex.Message}");
+                MessageBox.Show(
+                    ex.Message,
+                    "Ha ocurrido un error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                 );
             }
+        }
+
+        private void btnImportarProfes_Click(object sender, EventArgs a) {
+            ImportarProfesores impprofes = new ImportarProfesores();
+            impprofes.ShowDialog();
         }
     }
 }

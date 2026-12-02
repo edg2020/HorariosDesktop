@@ -182,25 +182,6 @@ namespace HorariosDesktop
             this.panel1.TabIndex = 1;
             this.panel1.Visible = false;
             //
-            // registroUsuariosBtn
-            //
-            this.registroUsuariosBtn.BackColor = System.Drawing.Color.White;
-            this.registroUsuariosBtn.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.registroUsuariosBtn.FlatAppearance.BorderSize = 0;
-            this.registroUsuariosBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.registroUsuariosBtn.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.registroUsuariosBtn.Location = new System.Drawing.Point(12, 140);
-            this.registroUsuariosBtn.Name = "registroUsuariosBtn";
-            this.registroUsuariosBtn.Size = new System.Drawing.Size(196, 36);
-            this.registroUsuariosBtn.TabIndex = 1;
-            this.registroUsuariosBtn.Text = "Usuarios";
-            this.registroUsuariosBtn.UseVisualStyleBackColor = false;
-            this.registroUsuariosBtn.Click += new System.EventHandler(this.registroProfesBtn_Click);
-            this.registroUsuariosBtn.Click += new System.EventHandler(this.Nav_Click);
-            this.registroUsuariosBtn.MouseEnter += new System.EventHandler(this.Nav_Enter);
-            this.registroUsuariosBtn.MouseLeave += new System.EventHandler(this.Nav_Leave);
-            this.registroUsuariosBtn.Paint += new System.Windows.Forms.PaintEventHandler(this.Nav_Pintar);
-            //
             // calendarioBtn
             //
             this.calendarioBtn.BackColor = System.Drawing.Color.White;
