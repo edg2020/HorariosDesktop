@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Linq;
 using System.Net.Http;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -22,36 +23,90 @@ namespace HorariosDesktop
 
         private async void bloquearBtn_Click(object sender, EventArgs e)
         {
-            DateTime fecha = diaCalendario.SelectionStart;
-            long timestamp = new DateTimeOffset(fecha).ToUnixTimeSeconds();
+
+            DateTime inicio = diaCalendario.SelectionRange.Start.Date;
+            DateTime fin = diaCalendario.SelectionRange.End.Date;
+
+            DateTime[] fechas = Enumerable.Range(0, (fin - inicio).Days + 1)
+                .Select(d => inicio.AddDays(d))
+                .ToArray();
+
+            if (fechas.Length == 0)
+            {
+                MessageBox.Show(
+                    "Selecciona al menos un dia",
+                    "Ha ocurrido un error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                 );
+                return;
+            }
+
+            string json = JsonSerializer.Serialize(fechas);
+
+            var content = new StringContent(
+                json,
+                Encoding.UTF8,
+                "application/json"
+            );
 
             try
             {
-                string url = "http://localhost:8080/api/calendario/bloquear";
-                var data = new { idDia = timestamp};
-                var json = System.Text.Json.JsonSerializer.Serialize(data);
-                var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
-
-                HttpResponseMessage response = await client.PostAsync(url, content);
-                string responseString = await response.Content.ReadAsStringAsync();
-
-                if (response.IsSuccessStatusCode)
-                {
-                    MessageBox.Show("Día bloqueado correctamente.");
-                }
-                else
-                {
-                    MessageBox.Show($"Error al bloquear el día: {responseString}");
-                }
+                var res = await ApiClient.Post("/api/admin/calendario/bloquear", content);
+                MessageBox.Show(res);
             } catch (Exception ex)
             {
-                MessageBox.Show($"Error al bloquear el día: {ex.Message}");
+                MessageBox.Show(
+                    ex.Message,
+                    "Ha ocurrido un error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                 );
             }
         }
-
-        private void desbloquearBtn_Click(object sender, EventArgs e)
+        
+        private async void desbloquearBtn_Click(object sender, EventArgs e)
         {
+            DateTime inicio = diaCalendario.SelectionRange.Start.Date;
+            DateTime fin = diaCalendario.SelectionRange.End.Date;
 
+            DateTime[] fechas = Enumerable.Range(0, (fin - inicio).Days + 1)
+                .Select(d => inicio.AddDays(d))
+                .ToArray();
+
+            if (fechas.Length == 0)
+            {
+                MessageBox.Show(
+                    "Selecciona al menos un dia",
+                    "Ha ocurrido un error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                 );
+                return;
+            }
+
+            string json = JsonSerializer.Serialize(fechas);
+
+            var content = new StringContent(
+                json,
+                Encoding.UTF8,
+                "application/json"
+            );
+
+            try
+            {
+                var res = await ApiClient.Post("/api/admin/calendario/desbloquear", content);
+                MessageBox.Show(res);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    ex.Message,
+                    "Ha ocurrido un error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                 );
+            }
         }
 
         private void Calendario_Load(object sender, EventArgs e)

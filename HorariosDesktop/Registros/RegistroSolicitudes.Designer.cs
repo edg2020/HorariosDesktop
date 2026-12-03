@@ -158,7 +158,7 @@ namespace HorariosDesktop
                 DataGridViewSelectionMode.FullRowSelect;
 
             this.dataGridView1.MultiSelect = false;
-            this.dataGridView1.ReadOnly = true;
+            this.dataGridView1.ReadOnly = false;
 
             this.dataGridView1.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.Fill;

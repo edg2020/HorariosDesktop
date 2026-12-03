@@ -94,6 +94,7 @@
       <DependentUpon>ImportarProfesores.cs</DependentUpon>
     </Compile>
     <Compile Include="Model\Analiticas.cs" />
+    <Compile Include="Model\EstadoSolicitud.cs" />
     <Compile Include="Registros\Inicio.cs">
       <SubType>Form</SubType>
     </Compile>
